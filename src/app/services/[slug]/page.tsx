@@ -62,6 +62,15 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </div>
       </section>
 
+      {s.approach && (
+        <section className="container-site pb-16">
+          <div className="card p-8" data-reveal>
+            <h2 className="font-display text-2xl font-bold">How we work</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-ivory/80">{s.approach}</p>
+          </div>
+        </section>
+      )}
+
       <section className="border-y border-line-soft bg-forest/25 py-16">
         <div className="container-site grid gap-8 md:grid-cols-[1fr_2fr] md:items-center">
           <h2 className="font-display text-2xl font-bold" data-reveal>How we measure success</h2>

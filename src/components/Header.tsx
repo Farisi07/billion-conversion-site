@@ -120,18 +120,40 @@ export function Header() {
                   <div
                     id={`menu-${item.label}`}
                     hidden={openMenu !== item.label}
-                    className="absolute left-1/2 top-full mt-3 w-[min(640px,80vw)] -translate-x-1/2 rounded-2xl border border-line bg-obsidian/95 p-3 shadow-2xl shadow-black/60 backdrop-blur-xl"
+                    className={cn(
+                      "absolute left-1/2 top-full mt-3 -translate-x-1/2 rounded-2xl border border-line bg-obsidian/95 p-3 shadow-2xl shadow-black/60 backdrop-blur-xl",
+                      item.groups ? "w-[min(820px,90vw)]" : "w-[min(640px,80vw)]",
+                    )}
                   >
-                    <ul className="grid grid-cols-2 gap-1">
-                      {item.children.map((c) => (
-                        <li key={c.href}>
-                          <Link href={c.href} className="block rounded-xl p-3 transition-colors hover:bg-forest/70 focus-visible:bg-forest/70">
-                            <span className="block font-semibold text-ivory">{c.label}</span>
-                            {c.desc && <span className="mt-1 block text-sm leading-snug text-slate">{c.desc}</span>}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+                    {item.groups ? (
+                      <div className="grid grid-cols-3 gap-2">
+                        {item.groups.map((g) => (
+                          <div key={g}>
+                            <p className="px-3 pb-1 pt-2 text-xs font-bold uppercase tracking-[0.14em] text-emerald">{g}</p>
+                            <ul className="space-y-0.5">
+                              {item.children!.filter((c) => c.group === g).map((c) => (
+                                <li key={c.href}>
+                                  <Link href={c.href} className="block rounded-xl px-3 py-2 font-semibold text-ivory transition-colors hover:bg-forest/70 focus-visible:bg-forest/70">
+                                    {c.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <ul className="grid grid-cols-2 gap-1">
+                        {item.children.map((c) => (
+                          <li key={c.href}>
+                            <Link href={c.href} className="block rounded-xl p-3 transition-colors hover:bg-forest/70 focus-visible:bg-forest/70">
+                              <span className="block font-semibold text-ivory">{c.label}</span>
+                              {c.desc && <span className="mt-1 block text-sm leading-snug text-slate">{c.desc}</span>}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     <Link href={item.href} className="mt-1 flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-emerald hover:bg-forest/70">
                       View all {item.label.toLowerCase()} <ArrowUpRight aria-hidden className="size-4" />
                     </Link>
@@ -192,8 +214,11 @@ export function Header() {
                       <ChevronDown aria-hidden className="size-5 text-emerald transition-transform group-open:rotate-180" />
                     </summary>
                     <ul className="mb-2 ml-2 border-l border-line pl-4">
-                      {item.children.map((c) => (
+                      {item.children.map((c, i) => (
                         <li key={c.href}>
+                          {c.group && c.group !== item.children![i - 1]?.group && (
+                            <p className="pt-3 text-xs font-bold uppercase tracking-[0.14em] text-emerald">{c.group}</p>
+                          )}
                           <Link href={c.href} className="block py-2.5 text-ivory/80 hover:text-emerald">
                             {c.label}
                           </Link>

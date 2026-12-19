@@ -18,7 +18,7 @@ const quoteFaq: Faq = {
 export const pageFaqs: Record<string, Faq[]> = {
   /* ------------------------------------------------------------ Home */
   "/": [
-    { q: "What does Billion Conversion do?", a: "Billion Conversion is a growth marketing agency based in Kozhikode, Kerala. We help D2C, B2B and e-commerce businesses attract the right audience, convert more visitors into leads and customers, and scale through SEO, AEO, GEO, performance marketing, conversion optimisation, websites and Shopify." },
+    { q: "What does Billion Conversion do?", a: "Billion Conversion is a growth marketing agency based in Kozhikode, Kerala. We help D2C, B2B and e-commerce businesses attract the right audience, convert more visitors into leads and customers, and scale through SEO, AEO, GEO, performance marketing, conversion optimisation, websites, Shopify, AI automation, AI integration and custom software development." },
     { q: "Where is Billion Conversion located?", a: "Our operational office is at KINFRA Advanced Technology Park, Ramanattukara, Kozhikode (Calicut), Kerala, India. We serve businesses across Kerala, India, the UAE, Bahrain and the wider GCC." },
     { q: "What is growth marketing?", a: "Growth marketing treats acquisition, conversion and retention as one connected system. Instead of running channels in isolation, every activity is planned, tested and measured by its contribution to qualified leads, customers and revenue." },
     { q: "What are SEO, AEO and GEO?", a: "SEO (search engine optimisation) helps your pages rank in search results. AEO (answer engine optimisation) structures content so search engines can show it as a direct answer. GEO (generative engine optimisation) helps AI tools such as Google AI Overviews and ChatGPT understand and cite your business." },
@@ -32,7 +32,7 @@ export const pageFaqs: Record<string, Faq[]> = {
 
   /* -------------------------------------------------------- Services */
   "/services/": [
-    { q: "What services does Billion Conversion offer?", a: "We offer growth marketing, performance marketing (Google, Meta and Click-to-WhatsApp ads), SEO, AEO and GEO, conversion rate optimisation, website development, Shopify development, e-commerce marketing and social media marketing." },
+    { q: "What services does Billion Conversion offer?", a: "We offer services in three groups. Growth: growth marketing, performance marketing (Google, Meta and Click-to-WhatsApp ads), SEO, AEO and GEO, conversion rate optimisation, e-commerce marketing and social media marketing. Intelligence: AI automation and AI integration. Technology: website development, Shopify development and custom software development (CRM, ERP, HRMS and CMS)." },
     { q: "Can I hire you for just one service?", a: "Yes. You can start with a single service, such as Google Ads or a new website, or combine several into one growth plan." },
     { q: "Which service should I start with?", a: "It depends on where growth is blocked. If you have little traffic, start with search or paid acquisition. If you have traffic but few enquiries, start with conversion optimisation. We recommend a starting point after a short discovery call." },
     { q: "Do you build websites as well as run marketing?", a: "Yes. We design and develop business websites, landing pages and Shopify stores, and connect them to SEO, ads and analytics so they are built to generate enquiries." },
@@ -87,6 +87,9 @@ export const pageFaqs: Record<string, Faq[]> = {
     { q: "Do you provide website maintenance and updates?", a: "Yes. We offer ongoing content updates, improvements, monitoring and support after your website goes live." },
     { q: "What do you need from me to start a website?", a: "Your goals, brand assets (logo, colours), any existing content and photos, examples of sites you like, and access to your domain and hosting if you have them." },
     { q: "How much does a website cost?", a: "Each website is custom-quoted based on the number of pages, features, integrations, content and languages required." },
+    { q: "Do you redesign existing websites without losing Google rankings?", a: "Yes. Before a redesign we record every page that ranks or gets traffic, keep or redirect each address, and carry over titles, content and structured data so search visibility is protected." },
+    { q: "Can you add booking, payments or a client login to my website?", a: "Yes. Custom website development covers features such as appointment booking, online payments, client portals and connections to your CRM or business software." },
+    { q: "What is the difference between a website and a landing page?", a: "A website explains your whole business across several pages. A landing page is a single focused page built for one campaign or offer, with one clear action, which usually converts ad traffic better." },
   ],
 
   "/services/shopify-development/": [
@@ -98,6 +101,9 @@ export const pageFaqs: Record<string, Faq[]> = {
     { q: "Do you handle Shopify SEO?", a: "Yes. We optimise collection and product structure, titles, descriptions, structured data, image alt text and site speed." },
     { q: "Can Shopify sell to customers in the UAE and Bahrain?", a: "Yes. Shopify supports multiple currencies, markets and shipping zones, which we can configure for India and the GCC." },
     { q: "How long does a Shopify store take to build?", a: "Timelines depend on catalogue size, customisation and integrations. We provide a timeline with your quote." },
+    { q: "Are you a Shopify development company in Kerala?", a: "Yes. Billion Conversion builds and optimises Shopify stores from Kozhikode, Kerala, for brands across India, the UAE, Bahrain and the GCC." },
+    { q: "Can you automate WhatsApp messages from my Shopify store?", a: "Yes. We connect Shopify to the WhatsApp Business API for order confirmations, shipping updates, abandoned-cart reminders and support replies." },
+    { q: "Can you fix a slow Shopify store?", a: "Usually, yes. Most slow stores are caused by heavy themes, large images and too many apps, which we audit, remove or replace while keeping the features you need." },
   ],
 
   "/services/ecommerce-marketing/": [
@@ -120,6 +126,46 @@ export const pageFaqs: Record<string, Faq[]> = {
     { q: "Do you manage comments and messages?", a: "We set up response guidelines and workflows, and can manage community responses depending on the agreed scope." },
     { q: "Can social media content be in Malayalam?", a: "Yes. We plan content in English, Malayalam or a mix, depending on how your customers engage." },
     { q: "How do you measure social media success?", a: "Beyond reach and engagement, we track enquiries, WhatsApp conversations and sales that come from social channels." },
+  ],
+
+  "/services/ai-automation/": [
+    ...svc("ai-automation"),
+    { q: "What is AI automation for business?", a: "AI automation uses software and AI models to handle repetitive work, such as answering common questions, qualifying leads, updating a CRM or preparing reports, with little or no manual effort. People still make the decisions that need judgement." },
+    { q: "Which tasks can be automated with AI?", a: "The best candidates are tasks that repeat often and follow clear rules: replying to common enquiries, collecting lead details, sending follow-ups and reminders, moving data between tools, and building routine reports." },
+    { q: "Can you automate WhatsApp replies for my business?", a: "Yes. We set up WhatsApp Business API automation for instant replies, FAQ menus, appointment and order updates, and lead capture, with a hand-off to your team when a customer needs a person." },
+    { q: "Will an AI chatbot give customers wrong answers?", a: "It can if it isn't set up carefully, so we limit the chatbot to information you approve, test it with real questions before launch, and route anything it can't answer to your team." },
+    { q: "Do I need to change my CRM or software to use AI automation?", a: "Usually not. We connect automations to the tools you already use, such as Zoho, Kommo, HubSpot, Google Sheets or Shopify. If your current tools can't support it, we'll say so and suggest options." },
+    { q: "How long does an AI automation project take?", a: "A single workflow, such as WhatsApp lead capture into a CRM, can often be live within one to two weeks. Larger projects across several departments take longer, and you get a timeline with your quote." },
+    { q: "Is my business data safe?", a: "We use official APIs, give each tool only the access it needs, and keep your data in accounts your business owns. We also explain which AI services process your data before anything goes live." },
+    { q: "Do you offer AI automation in Kozhikode and Dubai?", a: "Yes. We build AI automation for businesses in Kozhikode, across Kerala and India, and in the UAE, Bahrain and the wider GCC." },
+    { q: "How much does AI automation cost?", a: "Every project is custom-quoted. The price depends on how many workflows you need, the tools involved, message volumes and any third-party fees, such as WhatsApp API charges, which are paid separately." },
+  ],
+
+  "/services/ai-integration/": [
+    ...svc("ai-integration"),
+    { q: "What is AI integration?", a: "AI integration means connecting AI models, such as ChatGPT, Claude or Gemini, to the software a business already uses, so the AI can work with that business's own data inside its website, CRM, store or internal tools." },
+    { q: "What is the difference between AI automation and AI integration?", a: "AI integration connects systems and adds AI to them. AI automation uses those connections to run tasks on their own, such as replying to leads or building reports. Most projects use both." },
+    { q: "Can you integrate ChatGPT into my website or CRM?", a: "Yes. We connect ChatGPT and other AI models through their official APIs to websites, CRMs and internal software, with clear limits on what data the AI can see and what it can do." },
+    { q: "Which tools can you connect?", a: "Any tool with an API, including Zoho, Kommo, HubSpot, Shopify, WhatsApp Business, Google Workspace, Meta and Google Ads, payment gateways and custom databases. If a tool has no API, we'll explain the options." },
+    { q: "Can AI read invoices and forms for us?", a: "Yes. Intelligent document processing can read invoices, forms and applications, extract the fields you need and send them to your system, with a person checking anything the AI is unsure about." },
+    { q: "Is it safe to give AI access to my business data?", a: "It can be, when access is limited. We connect only the data each task needs, use business accounts with data-protection terms, and keep your data and keys in accounts your business owns." },
+    { q: "Do you provide support after an integration goes live?", a: "Yes. APIs and AI models change, so we offer monitoring, fixes and updates after launch." },
+    { q: "Do you work with businesses in Dubai and the GCC?", a: "Yes. We deliver AI integration for businesses in the UAE, Bahrain and the wider GCC, as well as in Kerala and across India." },
+    { q: "How much does AI integration cost?", a: "Every project is custom-quoted, based on the number of systems, the complexity of the data and the AI usage involved. AI model and API usage fees are billed by those providers and paid separately." },
+  ],
+
+  "/services/custom-software-development/": [
+    ...svc("custom-software-development"),
+    { q: "What is custom software development?", a: "Custom software development is designing and building software for one business's specific process, instead of adapting the business to ready-made software. It can be a CRM, ERP, HRMS, portal or any internal system." },
+    { q: "Should I build custom software or buy a ready-made tool?", a: "Buy a ready-made tool when it fits your process with small changes. Build custom software when your process is a real advantage, when you pay for several tools that don't connect, or when no product does what you need." },
+    { q: "Can you build a custom CRM for my business?", a: "Yes. We build CRMs with lead capture from ads, WhatsApp and your website, sales pipelines, follow-up reminders, and reports on leads and sales." },
+    { q: "Do you develop HRMS and payroll software?", a: "Yes. We build HRMS software covering employee records, attendance, leave, holidays, payroll administration, tasks and performance, with employee self-service on mobile." },
+    { q: "Do you build ERP software for small and medium businesses?", a: "Yes. We build ERP systems sized to the business, covering inventory, procurement, finance and operations reporting, so you only pay for the parts you use." },
+    { q: "Will the software work on mobile?", a: "Yes. We build mobile-friendly web applications that work on phones, tablets and computers, and can be installed on a phone's home screen like an app." },
+    { q: "Who owns the code and data?", a: "Your business does. The code, the database and the data belong to you, and we document the system so it can be maintained in the future." },
+    { q: "How long does custom software take to build?", a: "A focused first version, such as a CRM for one sales team, typically takes a few weeks to a few months. We build in stages so your team can use the first parts early, and you get a timeline with your quote." },
+    { q: "Do you provide support and updates after launch?", a: "Yes. We offer maintenance, bug fixes, new features and hosting support after the system goes live." },
+    { q: "How much does custom software development cost?", a: "Every project is custom-quoted, based on the modules, number of users, integrations and timeline. We can start with a smaller first version and add modules as the business grows." },
   ],
 
   /* ------------------------------------------------- Business models */
@@ -187,6 +233,7 @@ export const pageFaqs: Record<string, Faq[]> = {
     { q: "Which Kozhikode industries do you work with?", a: "Healthcare and clinics, restaurants and cafés, real estate, boutiques, textiles and jewellery, and education and coaching institutes, among others." },
     { q: "Do you run WhatsApp marketing for Kozhikode businesses?", a: "Yes. Click-to-WhatsApp ads and WhatsApp follow-up journeys are among the most effective lead channels for local businesses here." },
     { q: "Can you create content in Malayalam?", a: "Yes. We can plan and produce content and ads in Malayalam, English or both." },
+    { q: "Do you offer AI automation and custom software in Kozhikode?", a: "Yes. From our Kozhikode office we build AI automation, such as WhatsApp automation and AI lead qualification, and custom software including CRM, ERP and HRMS systems for local businesses." },
   ],
 
   "/locations/kerala/": [
@@ -197,6 +244,7 @@ export const pageFaqs: Record<string, Faq[]> = {
     { q: "Do you support Malayalam search and content?", a: "Yes. We plan keywords, content and ads in the language mix your customers use." },
     { q: "Can a Kerala business target customers in the Gulf?", a: "Yes. Many Kerala businesses serve customers or families in the GCC. We plan campaigns that reach both audiences." },
     { q: "What is the best digital marketing channel for Kerala businesses?", a: "It depends on the business. Google search and Maps, Instagram, Meta ads and WhatsApp are commonly effective; we recommend a mix after understanding your goals." },
+    { q: "Do you build AI automation and custom software for Kerala businesses?", a: "Yes. We build AI automation, AI integrations and custom software such as CRM, ERP and HRMS systems for businesses across Kerala." },
     quoteFaq,
   ],
 
@@ -208,6 +256,7 @@ export const pageFaqs: Record<string, Faq[]> = {
     { q: "Can you target Arabic-speaking audiences?", a: "We can plan targeting and advise on Arabic localisation. For Arabic copywriting we work with native-language content where needed." },
     { q: "Do you understand UAE advertising costs?", a: "Yes. UAE ad auctions can be competitive, so we focus on tight targeting, strong landing pages and lead qualification to control cost per lead." },
     { q: "Can you help a Kerala brand expand to Dubai?", a: "Yes. We plan localised pages and campaigns for brands entering the UAE market." },
+    { q: "Do you offer AI automation and AI integration in Dubai?", a: "Yes. We build WhatsApp automation, AI chatbots, AI lead qualification and integrations between CRMs, websites and other tools for businesses in Dubai and across the UAE." },
     quoteFaq,
   ],
 
@@ -219,6 +268,7 @@ export const pageFaqs: Record<string, Faq[]> = {
     { q: "Do you offer SEO and ads for Bahrain?", a: "Yes. We run search engine optimisation and Google and Meta campaigns targeted to Bahrain." },
     { q: "Can my website be in English and Arabic?", a: "Yes. We can build multilingual websites and advise on Arabic localisation for your audience." },
     { q: "Which industries in Bahrain do you work with?", a: "Retail and trading, professional services, hospitality and consumer brands, among others." },
+    { q: "Do you build custom software and AI automation for Bahrain businesses?", a: "Yes. We build custom software such as CRM and HRMS systems, plus AI automation and integrations, for businesses in Bahrain and the wider GCC." },
     quoteFaq,
   ],
 

@@ -10,11 +10,15 @@ export type Service = {
   slug: string;
   name: string;
   short: string;
-  icon: "chart" | "search" | "target" | "code" | "store" | "cart" | "share" | "compass";
+  icon: "chart" | "search" | "target" | "code" | "store" | "cart" | "share" | "compass" | "bot" | "plug" | "layers";
+  /** Which of the three capability groups (company profile) the service sits in */
+  group: ServiceGroupKey;
   featured?: boolean;
   meta: { title: string; description: string };
   h1: string;
   intro: string;
+  /** Optional "How we work" paragraph shown after the deliverables */
+  approach?: string;
   forWho: string[];
   deliverables: { title: string; body: string }[];
   howWeMeasure: string[];
@@ -22,9 +26,19 @@ export type Service = {
   related: string[];
 };
 
+export type ServiceGroupKey = "growth" | "intelligence" | "technology";
+
+/** The three connected capabilities from the company profile, in display order */
+export const serviceGroups: { key: ServiceGroupKey; label: string; intro: string }[] = [
+  { key: "growth", label: "Growth", intro: "Performance marketing, SEO, AEO, GEO, CRO and content that attract and convert customers." },
+  { key: "intelligence", label: "Intelligence", intro: "AI automation and integration that cut manual work and answer every lead faster." },
+  { key: "technology", label: "Technology", intro: "Websites, Shopify stores and custom software built around how your business works." },
+];
+
 export const services: Service[] = [
   {
     slug: "growth-marketing",
+    group: "growth",
     name: "Growth Marketing",
     short: "Connected acquisition, conversion and retention plans built around measurable revenue goals.",
     icon: "compass",
@@ -58,6 +72,7 @@ export const services: Service[] = [
   },
   {
     slug: "performance-marketing",
+    group: "growth",
     name: "Growth & Performance",
     short: "Performance marketing, paid acquisition, campaign strategy and lead generation.",
     icon: "chart",
@@ -92,6 +107,7 @@ export const services: Service[] = [
   },
   {
     slug: "seo-ai-search",
+    group: "growth",
     name: "SEO, AEO & GEO",
     short: "Technical SEO, local SEO, AEO, GEO and long-term organic visibility across search and AI platforms.",
     icon: "search",
@@ -126,6 +142,7 @@ export const services: Service[] = [
   },
   {
     slug: "conversion-rate-optimization",
+    group: "growth",
     name: "Conversion Optimisation",
     short: "CRO, landing pages, analytics, user experience and conversion tracking.",
     icon: "target",
@@ -159,50 +176,57 @@ export const services: Service[] = [
   },
   {
     slug: "web-development",
-    name: "Web & E-commerce",
-    short: "Website development, Shopify development and high-converting e-commerce experiences.",
+    group: "technology",
+    name: "Website Development",
+    short: "Corporate websites, landing pages, e-commerce and custom builds designed to convert.",
     icon: "code",
     featured: true,
     meta: {
-      title: "Website Design & Development in Kozhikode",
+      title: "Website Development Company in Kozhikode, Kerala & Dubai",
       description:
-        "Fast, mobile-first websites built to turn visitors into WhatsApp, call and form enquiries — for businesses in Kerala, the UAE, Bahrain and the GCC.",
+        "Corporate websites, landing pages, e-commerce and custom websites that load fast and turn visitors into WhatsApp, call and form enquiries. For businesses in Kerala, the UAE, Bahrain and the GCC.",
     },
-    h1: "Websites designed and developed to generate enquiries",
+    h1: "Website development that makes your business easier to find, understand and choose",
     intro:
-      "Your website is your hardest-working salesperson. We design and build fast, search-friendly and easy-to-update websites that make it simple for customers to understand what you do and contact you.",
+      "Your website is your hardest-working salesperson. We design and develop fast, secure and search-friendly websites, from corporate sites and landing pages to e-commerce stores and fully custom builds, so customers quickly understand what you do and contact you.",
     forWho: [
       "Businesses whose current website is slow, outdated or hard to update",
       "Companies launching in a new market such as Bahrain or the UAE",
       "Brands that need landing pages for campaigns",
+      "Businesses that need features a template can't handle, such as booking, portals or integrations",
     ],
     deliverables: [
-      { title: "Strategy & structure", body: "Sitemap, page goals and keyword mapping before design starts." },
-      { title: "UI/UX design", body: "Original, on-brand design for desktop and mobile." },
-      { title: "Development", body: "Modern, fast builds with an easy content-management system." },
-      { title: "SEO foundations", body: "Metadata, structured data, sitemaps, redirects and Core Web Vitals." },
-      { title: "Ongoing updates & support", body: "Content updates, improvements and maintenance after launch." },
+      { title: "Corporate & business websites", body: "Clear service pages, trust signals, and WhatsApp, call and form enquiries on every page." },
+      { title: "Landing pages", body: "Fast, focused campaign pages matched to your Google and Meta ads." },
+      { title: "E-commerce websites", body: "Online stores on Shopify or a custom build, with payments, shipping and product SEO." },
+      { title: "Custom website development", body: "Hand-built sites for features templates can't handle, such as bookings, client areas, calculators and integrations with your CRM or software." },
+      { title: "UI/UX design", body: "Original, on-brand design for mobile first, then desktop." },
+      { title: "Website redesign", body: "Rebuilding an existing site without losing rankings, with every old address redirected." },
+      { title: "Speed & performance optimisation", body: "Core Web Vitals, image compression and clean code so pages load fast on mobile data." },
+      { title: "SEO foundations", body: "Metadata, structured data, sitemaps and AEO-ready page structure from day one." },
+      { title: "Maintenance & support", body: "Content updates, security, monitoring and improvements after launch." },
     ],
     howWeMeasure: ["Core Web Vitals and page speed", "Enquiries from the website", "Organic visibility after launch"],
     faqs: [
       { q: "How long does a website take?", a: "A focused business website typically takes a few weeks; larger or e-commerce builds take longer. We'll give you a timeline with your quote." },
       { q: "Can I update the website myself?", a: "Yes. We set up a content-management system and show your team how to use it." },
     ],
-    related: ["shopify-development", "conversion-rate-optimization", "seo-ai-search"],
+    related: ["shopify-development", "custom-software-development", "seo-ai-search"],
   },
   {
     slug: "shopify-development",
+    group: "technology",
     name: "Shopify Development",
     short: "Shopify store design, development, optimisation and technical SEO.",
     icon: "store",
     meta: {
-      title: "Shopify Development & Store Optimisation",
+      title: "Shopify Development Company in Kerala & Dubai",
       description:
-        "Shopify store design, development, technical SEO and conversion optimisation for D2C and e-commerce brands in Kerala, the UAE, Bahrain and the GCC.",
+        "Shopify store setup, custom themes, migration, speed, SEO and automation for D2C and e-commerce brands in Kozhikode, Kerala, the UAE and the GCC.",
     },
     h1: "Shopify development for brands that want to sell more",
     intro:
-      "We build and improve Shopify stores with clean themes, fast product pages, clear navigation and the integrations you need — then optimise them for search and conversion.",
+      "We build and improve Shopify stores with clean themes, fast product pages, clear navigation and the integrations you need, then optimise them for search, conversion and automation, so the store keeps selling while your team focuses on the brand.",
     forWho: ["New D2C brands launching online", "Brands migrating to Shopify", "Existing stores with low conversion rates"],
     deliverables: [
       { title: "Store setup & theme", body: "Theme selection or customisation, navigation, collections and product templates." },
@@ -210,15 +234,19 @@ export const services: Service[] = [
       { title: "Apps & integrations", body: "Payments, shipping, WhatsApp, reviews, email and analytics." },
       { title: "Technical SEO", body: "Structured data, collection architecture, speed and duplicate-content handling." },
       { title: "CRO", body: "Cart and checkout friction review and improvements." },
+      { title: "Shopify migration", body: "Moving products, collections, customers, content and redirects from WooCommerce, a custom site or another platform without losing search visibility." },
+      { title: "Speed optimisation", body: "Theme clean-up, image compression and app audits so the store loads fast on mobile." },
+      { title: "Shopify automation & AI", body: "Abandoned-cart and order updates on WhatsApp, AI-drafted product descriptions, and store data connected to your CRM." },
     ],
     howWeMeasure: ["Store conversion rate", "Average order value", "Organic product and collection traffic"],
     faqs: [
       { q: "Do you only work with Shopify?", a: "Shopify is our recommended platform for most D2C brands, but we also build custom websites where they fit better." },
     ],
-    related: ["ecommerce-marketing", "conversion-rate-optimization", "web-development"],
+    related: ["ecommerce-marketing", "ai-automation", "web-development"],
   },
   {
     slug: "ecommerce-marketing",
+    group: "growth",
     name: "E-commerce Marketing",
     short: "E-commerce SEO, product feeds, paid shopping, CRO and retention.",
     icon: "cart",
@@ -246,6 +274,7 @@ export const services: Service[] = [
   },
   {
     slug: "social-media-marketing",
+    group: "growth",
     name: "Social Media Marketing",
     short: "Instagram, Reels and social content planned around your customers and your sales goals.",
     icon: "share",
@@ -271,7 +300,109 @@ export const services: Service[] = [
     ],
     related: ["performance-marketing", "growth-marketing", "ecommerce-marketing"],
   },
+  {
+    slug: "ai-automation",
+    group: "intelligence",
+    name: "AI Automation",
+    short: "Chatbots, WhatsApp automation, AI lead qualification and workflows that cut manual work.",
+    icon: "bot",
+    featured: true,
+    meta: {
+      title: "AI Automation Services in Kerala & Dubai",
+      description:
+        "AI automation for businesses in Kerala, the UAE and the GCC: WhatsApp automation, chatbots, AI lead qualification, CRM workflows and automated reports that cut manual work.",
+    },
+    h1: "AI automation that gives your team hours back and answers every lead",
+    intro:
+      "Most businesses lose leads and time in the same places: slow replies on WhatsApp, follow-ups that slip, and reports copied by hand. We design and build AI-powered automations that handle that repetitive work, so customers get faster answers and your team can focus on selling and serving.",
+    approach:
+      "We map the process first, automate the steps that are repetitive and rule-based, and keep a person in charge of decisions that need judgement. Every automation is tested with real examples before it goes live, and your team gets a short guide on how it works.",
+    forWho: [
+      "Businesses that get more WhatsApp and Instagram enquiries than the team can answer quickly",
+      "Sales teams that lose leads because follow-ups depend on someone remembering",
+      "Owners whose staff spend hours each week on data entry, reports and copy-paste work",
+    ],
+    deliverables: [
+      { title: "WhatsApp Business automation", body: "Instant replies, FAQ menus, appointment and order updates, and hand-off to a person when a customer needs one, using the official WhatsApp Business API." },
+      { title: "AI chatbots & virtual assistants", body: "Assistants for your website, WhatsApp or Instagram, trained on your services, prices and policies, that answer questions and collect enquiry details." },
+      { title: "AI lead qualification", body: "Every new lead is asked the right questions, scored and tagged, then sent to the right person or pipeline stage in your CRM." },
+      { title: "CRM & workflow automation", body: "Follow-up reminders, stage changes, task assignment and notifications that run on their own in Zoho, Kommo, HubSpot or a custom CRM." },
+      { title: "Automated reporting", body: "Daily or weekly lead, sales and ad reports pulled from your tools and sent to email or WhatsApp, without anyone building them by hand." },
+      { title: "AI content workflows", body: "Drafting first versions of product descriptions, replies, captions and documents for your team to review and approve." },
+    ],
+    howWeMeasure: ["First response time to new enquiries", "Hours of manual work saved per week", "Leads followed up and converted, compared with before"],
+    faqs: [],
+    related: ["ai-integration", "custom-software-development", "performance-marketing"],
+  },
+  {
+    slug: "ai-integration",
+    group: "intelligence",
+    name: "AI Integration",
+    short: "ChatGPT and AI models connected to your website, CRM, store and internal tools.",
+    icon: "plug",
+    meta: {
+      title: "AI Integration Services for Business in Kerala & UAE",
+      description:
+        "Connect AI to the tools you already use. ChatGPT and LLM integration, API and third-party integrations and AI document processing for businesses in Kerala, Dubai and the GCC.",
+    },
+    h1: "AI integration that connects your tools and puts AI where your team already works",
+    intro:
+      "Most businesses already have a website, a CRM, a store and a stack of spreadsheets, and none of them talk to each other. We connect those systems through their APIs and add AI models such as ChatGPT, Claude and Gemini where they save time, so information moves on its own and your team gets answers inside the tools they already use.",
+    forWho: [
+      "Businesses whose website, CRM, store and accounts are separate and need manual copying between them",
+      "Teams that want ChatGPT-style assistants working on their own data, not a generic chat window",
+      "Companies with many documents, such as invoices, forms or applications, that are read and typed in by hand",
+    ],
+    deliverables: [
+      { title: "API & third-party integrations", body: "Connecting your website, CRM, Shopify store, WhatsApp, Google Workspace, accounting and ad platforms so data flows between them automatically." },
+      { title: "ChatGPT & LLM integration", body: "Adding AI models to your website, CRM or internal software, for example to draft replies, summarise conversations or answer staff questions." },
+      { title: "AI knowledge assistants", body: "An internal assistant that answers from your own documents, price lists and policies, with access limited to the right people." },
+      { title: "Intelligent document processing", body: "Reading invoices, forms, IDs or applications, pulling out the fields you need and sending them to the right system for checking." },
+      { title: "AI in Shopify & e-commerce", body: "Product description drafts, smarter search and recommendations, and order and support data connected to your CRM." },
+      { title: "Security & access setup", body: "Each integration uses only the access it needs, with keys kept out of shared files and data kept in accounts your business owns." },
+    ],
+    howWeMeasure: ["Manual data entry removed per week", "Accuracy of data moving between systems", "Time to answer customer and staff questions"],
+    faqs: [],
+    related: ["ai-automation", "custom-software-development", "shopify-development"],
+  },
+  {
+    slug: "custom-software-development",
+    group: "technology",
+    name: "Custom Software Development",
+    short: "CRM, ERP, HRMS, CMS, portals and dashboards built around how your business works.",
+    icon: "layers",
+    featured: true,
+    meta: {
+      title: "Custom Software Development Company in Kerala | CRM, ERP & HRMS",
+      description:
+        "Custom CRM, ERP, HRMS and CMS software, client portals and admin dashboards built around how your business works. For businesses in Kozhikode, Kerala, the UAE and the GCC.",
+    },
+    h1: "Custom software built around the way your business actually works",
+    intro:
+      "Off-the-shelf software makes every business work the same way, and teams end up patching the gaps with spreadsheets and WhatsApp messages. We design and build business systems that fit your process: CRM, ERP, HRMS, CMS and custom platforms that are mobile-friendly, secure and ready to connect with your marketing, website and AI tools.",
+    approach:
+      "We start by learning how your team works today, plan the screens and data, then build in stages you can test. After launch we train your team and support the system. You own the code and the data.",
+    forWho: [
+      "Growing businesses that have outgrown spreadsheets and disconnected apps",
+      "Companies whose process doesn't fit ready-made CRM or HR software",
+      "Founders who want one system for sales, operations and staff instead of five subscriptions",
+    ],
+    deliverables: [
+      { title: "CRM development", body: "Lead and customer management, sales pipelines, follow-up automation, WhatsApp and email communication, and sales analytics." },
+      { title: "ERP development", body: "Business operations, inventory, procurement, finance and resources, with reporting from one central place." },
+      { title: "HRMS development", body: "Employee records, attendance, leave and holidays, payroll and HR administration, task and performance tracking, employee self-service and workforce analytics." },
+      { title: "CMS development", body: "Website content, digital publishing, media and asset management, roles and permissions, and custom admin panels." },
+      { title: "Custom business platforms", body: "SaaS applications, internal operations systems, client and employee portals, admin dashboards, database design and workflow systems." },
+      { title: "Integrations & AI", body: "Connections to your website, WhatsApp, payment gateways, accounting and ad platforms, plus AI features where they save time." },
+    ],
+    howWeMeasure: ["Hours saved on manual and duplicate work", "How many of your team use the system daily", "Faster, more accurate reports for decisions"],
+    faqs: [],
+    related: ["ai-automation", "ai-integration", "web-development"],
+  },
 ];
+
+/** Services in a group, in display order */
+export const servicesInGroup = (key: ServiceGroupKey) => services.filter((s) => s.group === key);
 
 export const featuredServices = services.filter((s) => s.featured);
 
@@ -413,7 +544,7 @@ export const locations: Location[] = [
       { title: "WhatsApp-first enquiries", body: "Customers here often prefer to message before they call or visit. We build campaigns and websites around Click-to-WhatsApp journeys." },
       { title: "Both names: Kozhikode and Calicut", body: "People search using both names, plus area names. Our local pages and profiles are written for how your customers actually search." },
     ],
-    services: ["seo-ai-search", "performance-marketing", "social-media-marketing", "web-development"],
+    services: ["seo-ai-search", "performance-marketing", "social-media-marketing", "web-development", "ai-automation", "ai-integration", "custom-software-development"],
     industries: ["Healthcare & clinics", "Restaurants & cafés", "Real estate", "Boutiques, textiles & jewellery", "Education & coaching"],
     proofSlugs: [],
     faqs: [
@@ -437,7 +568,7 @@ export const locations: Location[] = [
       { title: "Strong local sectors", body: "Healthcare, Ayurveda, education, hospitality, real estate, retail and jewellery are major sectors with distinct buying journeys." },
       { title: "Gulf connection", body: "Many Kerala brands sell to — or are owned by — customers in the GCC. We plan campaigns that work across both markets." },
     ],
-    services: ["growth-marketing", "seo-ai-search", "performance-marketing", "web-development"],
+    services: ["growth-marketing", "seo-ai-search", "performance-marketing", "web-development", "ai-automation", "ai-integration", "custom-software-development"],
     industries: ["Healthcare & Ayurveda", "Hotels & tourism", "Real estate", "Retail & jewellery", "Education"],
     proofSlugs: [],
     faqs: [{ q: "Do you work with businesses outside Kozhikode?", a: "Yes. We serve clients across Kerala, as well as in the UAE, Bahrain and the wider GCC." }],
@@ -458,7 +589,7 @@ export const locations: Location[] = [
       { title: "Multilingual audiences", body: "UAE audiences are diverse. We plan targeting and messaging for the languages and communities you serve." },
       { title: "Indian-time delivery advantage", body: "Our team works in IST, 1.5 hours ahead of GST, which gives an early start on reporting and changes." },
     ],
-    services: ["performance-marketing", "seo-ai-search", "web-development", "shopify-development"],
+    services: ["performance-marketing", "seo-ai-search", "web-development", "shopify-development", "ai-automation", "ai-integration", "custom-software-development"],
     industries: ["D2C & consumer brands", "Real estate", "Hospitality", "Professional services"],
     proofSlugs: [],
     faqs: [{ q: "Do you serve the wider GCC as well as the UAE?", a: "Yes. Alongside Dubai and the rest of the UAE, we serve businesses in Bahrain and across the wider GCC." }],
@@ -479,7 +610,7 @@ export const locations: Location[] = [
       { title: "A smaller, relationship-driven market", body: "In Bahrain, reputation and clear communication matter. Websites must build trust quickly and make contact easy." },
       { title: "English and Arabic audiences", body: "We plan content for English-speaking audiences and can advise on Arabic localisation where your customers need it." },
     ],
-    services: ["web-development", "seo-ai-search", "performance-marketing", "conversion-rate-optimization"],
+    services: ["web-development", "seo-ai-search", "performance-marketing", "conversion-rate-optimization", "ai-automation", "ai-integration", "custom-software-development"],
     industries: ["Retail & trading", "Professional services", "Hospitality", "D2C & consumer brands"],
     proofSlugs: ["bufarhan"],
     faqs: [{ q: "Do you serve businesses across the GCC?", a: "Yes. We serve businesses in Bahrain, the UAE and the wider GCC." }],

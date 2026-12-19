@@ -11,7 +11,7 @@ import { ModelArt, ServiceArt } from "@/components/Art";
 import { PageFaqs } from "@/components/PageFaqs";
 
 export const metadata = buildMetadata({
-  title: `${site.name} | Growth Marketing Agency in Kerala, India`,
+  title: `${site.name}: Growth Marketing, AI & Software Agency in Kerala`,
   absoluteTitle: true,
   description: site.description,
   path: "/",
@@ -21,7 +21,9 @@ const homeCards: Record<string, { title: string; body: string }> = {
   "performance-marketing": { title: "Growth & Performance", body: "Performance marketing, paid acquisition, campaign strategy and lead generation." },
   "seo-ai-search": { title: "SEO, AEO & GEO", body: "Technical SEO, local SEO, AEO, GEO and long-term organic visibility across search and AI platforms." },
   "conversion-rate-optimization": { title: "Conversion Optimisation", body: "CRO, landing pages, analytics, user experience and conversion tracking." },
-  "web-development": { title: "Web & E-commerce", body: "Website development, Shopify development and high-converting e-commerce experiences." },
+  "web-development": { title: "Website Development", body: "Corporate websites, landing pages, e-commerce, Shopify and custom builds designed to convert." },
+  "ai-automation": { title: "AI Automation & Integration", body: "Chatbots, WhatsApp automation, AI lead qualification and connected tools that cut manual work." },
+  "custom-software-development": { title: "Custom Software", body: "CRM, ERP, HRMS, CMS and portals built around how your business works." },
 };
 
 export default function Home() {
@@ -92,9 +94,9 @@ export default function Home() {
       <section className="bg-ambient py-20 md:py-28">
         <div className="container-site">
           <SectionHeader eyebrow="What we do" title="End-to-end growth for modern businesses.">
-            A connected set of marketing, technology and optimisation services designed to attract, convert and scale customers.
+            A connected set of marketing, AI and technology services designed to attract, convert and scale customers.
           </SectionHeader>
-          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featuredServices.map((s, i) => {
               const Icon = icons[s.icon];
               const card = homeCards[s.slug];

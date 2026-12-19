@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { services } from "@/lib/content";
+import { serviceGroups, servicesInGroup } from "@/lib/content";
 import { breadcrumbLd, buildMetadata } from "@/lib/seo";
 import { CtaPanel, PageHero, icons } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
 import { PageFaqs } from "@/components/PageFaqs";
 
 export const metadata = buildMetadata({
-  title: "Growth Marketing Services",
-  description: "Growth marketing, performance marketing, SEO/AEO/GEO, CRO, web and Shopify development, e-commerce and social media services from Billion Conversion.",
+  title: "Growth Marketing, AI & Software Services",
+  description: "Growth marketing, performance marketing, SEO/AEO/GEO, CRO, AI automation, AI integration, website, Shopify and custom software development from Billion Conversion.",
   path: "/services/",
 });
 
@@ -20,10 +20,13 @@ const crumbs = [
 export default function ServicesIndex() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Connected services that attract, convert and scale customers." intro="Choose a single service or combine them into one growth plan. Every engagement is custom-quoted to your goals and markets." crumbs={crumbs} />
-      <section className="container-site py-20">
-        <ul className="grid gap-5 md:grid-cols-2">
-          {services.map((s, i) => {
+      <PageHero eyebrow="Services" title="Marketing, AI and software services that attract, convert and scale customers." intro="Growth, intelligence and technology, connected. Choose a single service or combine them into one plan. Every engagement is custom-quoted to your goals and markets." crumbs={crumbs} />
+      {serviceGroups.map((g, gi) => (
+      <section key={g.key} className={gi === 0 ? "container-site pt-20 pb-6" : "container-site py-6"}>
+        <h2 className="font-display text-2xl font-bold" data-reveal>{g.label}</h2>
+        <p className="mt-2 max-w-2xl text-ivory/70" data-reveal>{g.intro}</p>
+        <ul className="mt-6 grid gap-5 md:grid-cols-2">
+          {servicesInGroup(g.key).map((s, i) => {
             const Icon = icons[s.icon];
             return (
               <li key={s.slug} data-reveal style={{ ["--reveal-i" as string]: i % 2 }}>
@@ -42,6 +45,8 @@ export default function ServicesIndex() {
           })}
         </ul>
       </section>
+      ))}
+      <div className="pb-14" />
       <PageFaqs path="/services/" title="Questions about our services" />
       <CtaPanel />
       <JsonLd data={breadcrumbLd(crumbs)} />

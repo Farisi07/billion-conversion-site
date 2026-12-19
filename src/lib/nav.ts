@@ -1,13 +1,18 @@
-import { businessModels, services } from "./content";
+import { businessModels, serviceGroups, services } from "./content";
 
-export type NavItem = { label: string; href: string; children?: { label: string; href: string; desc?: string }[] };
+export type NavItem = { label: string; href: string; children?: { label: string; href: string; desc?: string; group?: string }[]; groups?: string[] };
 
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   {
     label: "Services",
     href: "/services/",
-    children: services.map((s) => ({ label: s.slug === "performance-marketing" ? "Performance Marketing" : s.name, href: `/services/${s.slug}/`, desc: s.short })),
+    groups: serviceGroups.map((g) => g.label),
+    children: serviceGroups.flatMap((g) =>
+      services
+        .filter((s) => s.group === g.key)
+        .map((s) => ({ label: s.slug === "performance-marketing" ? "Performance Marketing" : s.name, href: `/services/${s.slug}/`, desc: s.short, group: g.label })),
+    ),
   },
   {
     label: "Who We Help",

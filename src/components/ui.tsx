@@ -4,12 +4,15 @@ import {
   ArrowRight,
   ArrowUpRight,
   BarChart3,
+  Bot,
   Boxes,
   Building2,
   Code2,
   Compass,
   GraduationCap,
   HeartPulse,
+  Layers,
+  Plug,
   Search,
   Share2,
   ShoppingBag,
@@ -39,6 +42,9 @@ export const icons: Record<string, LucideIcon> = {
   cap: GraduationCap,
   building: Building2,
   boxes: Boxes,
+  bot: Bot,
+  plug: Plug,
+  layers: Layers,
 };
 
 export function Logo({ className, priority }: { className?: string; priority?: boolean }) {

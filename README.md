@@ -33,7 +33,7 @@ npm run build && npm start
 src/
   app/                    routes (all statically prerendered)
     page.tsx              homepage (sections A–K of the brief)
-    services/[slug]       8 service pages
+    services/[slug]       11 service pages (Growth, Intelligence, Technology)
     business-models/[slug]  D2C, B2B, e-commerce, product businesses
     locations/[slug]      Kozhikode, Kerala, Dubai & UAE, Bahrain (/locations/uae/ → /locations/dubai/)
     work/[slug]           case studies (drafts are noindexed + excluded from sitemap)

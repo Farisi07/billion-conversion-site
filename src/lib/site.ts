@@ -9,7 +9,7 @@ export const site = {
   tagline: "We Turn Growth Into Numbers.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://billionconversion.com").replace(/\/$/, ""),
   description:
-    "Billion Conversion is a growth marketing agency helping businesses scale through digital marketing, performance marketing, SEO and conversion-focused strategies.",
+    "Billion Conversion is a growth marketing agency helping businesses scale through performance marketing, SEO, CRO, websites, AI automation and custom software development.",
   locale: "en_IN",
 
   phone: { display: "+91 73063 39060", tel: "+917306339060" },

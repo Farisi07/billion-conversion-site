@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MessageCircle, Phone } from "lucide-react";
-import { businessModels, services } from "@/lib/content";
+import { businessModels, serviceGroups, servicesInGroup } from "@/lib/content";
 import { site, whatsappLink, asset } from "@/lib/site";
 import { SocialLinks } from "./Social";
 
@@ -14,7 +14,7 @@ export function Footer() {
         <div>
           <Image src={asset("/brand/logo-full.png")} alt={site.name} width={838} height={720} className="h-auto w-36" />
           <p className="mt-5 font-display text-lg font-semibold text-ivory">{site.tagline}</p>
-          <p className="mt-2 max-w-xs text-sm leading-relaxed text-ivory/60">{site.name} is a growth marketing agency in Kerala, India.</p>
+          <p className="mt-2 max-w-xs text-sm leading-relaxed text-ivory/60">{site.name} is a growth marketing, AI and software agency in Kerala, India.</p>
           <ul className="mt-6 space-y-3 text-[0.95rem]">
             <li>
               <a href={`tel:${site.phone.tel}`} data-track="phone:footer" className="inline-flex items-center gap-2.5 text-ivory/80 hover:text-emerald">
@@ -37,7 +37,23 @@ export function Footer() {
           <SocialLinks className="mt-6" />
         </div>
 
-        <FooterCol title="Services" links={services.map((s) => ({ label: s.slug === "performance-marketing" ? "Performance Marketing" : s.name, href: `/services/${s.slug}/` }))} />
+        <div>
+          <p className="font-display text-sm font-bold uppercase tracking-[0.14em] text-ivory">Services</p>
+          {serviceGroups.map((g) => (
+            <div key={g.key} className="mt-5">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald">{g.label}</p>
+              <ul className="mt-2.5 space-y-2.5 text-[0.95rem]">
+                {servicesInGroup(g.key).map((s) => (
+                  <li key={s.slug}>
+                    <Link href={`/services/${s.slug}/`} className="text-ivory/70 transition-colors hover:text-emerald">
+                      {s.slug === "performance-marketing" ? "Performance Marketing" : s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
         <FooterCol
           title="Who we help"
           links={[
